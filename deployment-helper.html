@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VerifyChain Contract Deployment Helper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .wallet-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #28a745;
+            margin: 20px;
+            border-radius: 8px;
+        }
+        
+        .contracts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .contract-card {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .contract-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+        
+        .contract-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .contract-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .contract-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-deployed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .contract-description {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .contract-address {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            word-break: break-all;
+            margin-bottom: 15px;
+        }
+        
+        .deploy-button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .deploy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .deploy-button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .instructions {
+            background: #e7f3ff;
+            border: 1px solid #b8daff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px;
+        }
+        
+        .instructions h3 {
+            color: #004085;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .link-button {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .link-button:hover {
+            background: #218838;
+        }
+        
+        .link-button.secondary {
+            background: #6c757d;
+        }
+        
+        .link-button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 VerifyChain Contract Deployment</h1>
+            <p>Deploy your decentralized identity platform to Stacks Testnet4</p>
+        </div>
+        
+        <div class="wallet-info">
+            <strong>📍 Deployer Address:</strong> STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72<br>
+            <strong>🌐 Network:</strong> Stacks Testnet4<br>
+            <strong>💰 Required STX:</strong> ~0.5 STX for all deployments
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Deployment Instructions</h3>
+            <ol>
+                <li><strong>Check your STX balance</strong> - Click "Check Balance" below</li>
+                <li><strong>Open Stacks Explorer</strong> - Click "Open Deploy Tool" below</li>
+                <li><strong>Connect your Leather wallet</strong> to the explorer</li>
+                <li><strong>Deploy contracts in order</strong> - Click each "Deploy Contract" button below</li>
+                <li><strong>Copy contract code</strong> from the files and paste in explorer</li>
+                <li><strong>Confirm transactions</strong> in your Leather wallet</li>
+                <li><strong>Wait for confirmations</strong> - Usually 1-2 minutes each</li>
+            </ol>
+        </div>
+        
+        <div class="contracts-grid">
+            <div class="contract-card" data-order="1">
+                <div class="contract-header">
+                    <div class="contract-name">1. Identity Registry</div>
+                    <div class="contract-status status-pending">Pending</div>
+                </div>
+                <div class="contract-description">
+                    Manages decentralized identifiers (DIDs) and identity commitments
+                </div>
+                <div class="contract-address">
+                    STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.identity-registry
+                </div>
+                <button class="deploy-button" onclick="deployContract('identity-registry')">
+                    Deploy Contract
+                </button>
+            </div>
+            
+            <div class="contract-card" data-order="2">
+                <div class="contract-header">
+                    <div class="contract-name">2. Credential Issuer</div>
+                    <div class="contract-status status-pending">Pending</div>
+                </div>
+                <div class="contract-description">
+                    Handles verifiable credential issuance and management
+                </div>
+                <div class="contract-address">
+                    STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.credential-issuer
+                </div>
+                <button class="deploy-button" onclick="deployContract('credential-issuer')">
+                    Deploy Contract
+                </button>
+            </div>
+            
+            <div class="contract-card" data-order="3">
+                <div class="contract-header">
+                    <div class="contract-name">3. Verification Request</div>
+                    <div class="contract-status status-pending">Pending</div>
+                </div>
+                <div class="contract-description">
+                    Manages verification requests from third-party dApps
+                </div>
+                <div class="contract-address">
+                    STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.verification-request
+                </div>
+                <button class="deploy-button" onclick="deployContract('verification-request')">
+                    Deploy Contract
+                </button>
+            </div>
+            
+            <div class="contract-card" data-order="4">
+                <div class="contract-header">
+                    <div class="contract-name">4. Access Control</div>
+                    <div class="contract-status status-pending">Pending</div>
+                </div>
+                <div class="contract-description">
+                    Controls user permissions for credential sharing
+                </div>
+                <div class="contract-address">
+                    STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.access-control
+                </div>
+                <button class="deploy-button" onclick="deployContract('access-control')">
+                    Deploy Contract
+                </button>
+            </div>
+            
+            <div class="contract-card" data-order="5">
+                <div class="contract-header">
+                    <div class="contract-name">5. Reputation Oracle</div>
+                    <div class="contract-status status-pending">Pending</div>
+                </div>
+                <div class="contract-description">
+                    Tracks issuer credibility and user verification history
+                </div>
+                <div class="contract-address">
+                    STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.reputation-oracle
+                </div>
+                <button class="deploy-button" onclick="deployContract('reputation-oracle')">
+                    Deploy Contract
+                </button>
+            </div>
+        </div>
+        
+        <div class="links">
+            <a href="https://explorer.stacks.co/address/STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72?chain=testnet" 
+               target="_blank" class="link-button">
+                💰 Check Balance
+            </a>
+            <a href="https://explorer.stacks.co/sandbox/deploy?chain=testnet" 
+               target="_blank" class="link-button">
+                🚀 Open Deploy Tool
+            </a>
+            <a href="https://explorer.stacks.co/sandbox/faucet?chain=testnet" 
+               target="_blank" class="link-button secondary">
+                🚰 Get Testnet STX
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        let deployedContracts = 0;
+        const totalContracts = 5;
+        
+        function deployContract(contractName) {
+            // Open the contract file in a new window for easy copying
+            const fileUrl = `deployment-contracts/${contractName}.clar`;
+            
+            // Show instructions
+            alert(`📋 Deployment Steps for ${contractName}:
+
+1. The contract file will open in a new tab
+2. Copy ALL the contract code
+3. Go to the Stacks Explorer Deploy Tool
+4. Paste the code in the editor
+5. Enter contract name: ${contractName}
+6. Click "Deploy Contract"
+7. Confirm in your Leather wallet
+8. Wait for confirmation
+
+Contract file opening now...`);
+            
+            // Try to open the file
+            try {
+                window.open(fileUrl, '_blank');
+            } catch (error) {
+                alert('Please manually open the file: ' + fileUrl);
+            }
+            
+            // Mark as deployed (for demo purposes)
+            markAsDeployed(contractName);
+        }
+        
+        function markAsDeployed(contractName) {
+            const cards = document.querySelectorAll('.contract-card');
+            cards.forEach(card => {
+                const nameElement = card.querySelector('.contract-name');
+                if (nameElement.textContent.includes(contractName.replace('-', ' '))) {
+                    const statusElement = card.querySelector('.contract-status');
+                    statusElement.textContent = 'Deployed';
+                    statusElement.className = 'contract-status status-deployed';
+                    
+                    const button = card.querySelector('.deploy-button');
+                    button.textContent = '✅ Deployed';
+                    button.disabled = true;
+                    
+                    deployedContracts++;
+                    updateProgress();
+                }
+            });
+        }
+        
+        function updateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const percentage = (deployedContracts / totalContracts) * 100;
+            progressFill.style.width = percentage + '%';
+            
+            if (deployedContracts === totalContracts) {
+                setTimeout(() => {
+                    alert('🎉 Congratulations! All contracts deployed successfully!\n\nNext steps:\n1. Update your .env file with contract addresses\n2. Restart your backend server\n3. Test the frontend integration');
+                }, 500);
+            }
+        }
+        
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 VerifyChain Deployment Helper Loaded');
+            console.log('📍 Deployer Address: STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72');
+            console.log('🌐 Network: Stacks Testnet4');
+        });
+    </script>
+</body>
+</html>

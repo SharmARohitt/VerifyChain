@@ -1,0 +1,117 @@
+{
+  "name": "verifychain",
+  "version": "1.0.0",
+  "description": "Decentralized Identity Verification Platform built on Stacks blockchain",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend", 
+    "sdk"
+  ],
+  "scripts": {
+    "start": "node start.js",
+    "backend": "node run-backend.js",
+    "frontend": "node run-frontend.js",
+    
+    "install:all": "npm install && npm run install:backend && npm run install:frontend && npm run install:sdk",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install", 
+    "install:sdk": "cd sdk && npm install",
+    
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "backend:dev": "cd backend && npm run dev",
+    "frontend:dev": "cd frontend && npm run dev",
+    "sdk:dev": "cd sdk && npm run dev",
+    
+    "build": "npm run build:backend && npm run build:frontend && npm run build:sdk",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:sdk": "cd sdk && npm run build",
+    
+    "start": "npm run start:backend",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    
+    "test": "npm run test:contracts && npm run test:backend && npm run test:frontend && npm run test:sdk",
+    "test:contracts": "clarinet test",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:sdk": "cd sdk && npm test",
+    
+    "deploy:testnet": "node scripts/deploy.js",
+    "deploy:mainnet": "STACKS_NETWORK=mainnet node scripts/deploy.js",
+    
+    "contracts:check": "clarinet check",
+    "contracts:console": "clarinet console",
+    "contracts:test": "clarinet test",
+    
+    "lint": "npm run lint:backend && npm run lint:frontend && npm run lint:sdk",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint", 
+    "lint:sdk": "cd sdk && npm run lint",
+    
+    "clean": "npm run clean:backend && npm run clean:frontend && npm run clean:sdk",
+    "clean:backend": "cd backend && rm -rf node_modules dist",
+    "clean:frontend": "cd frontend && rm -rf node_modules .next",
+    "clean:sdk": "cd sdk && rm -rf node_modules dist",
+    
+    "setup": "npm run install:all && cp .env.example .env && echo 'Setup complete! Please update .env with your configuration.'",
+    
+    "docs:generate": "node scripts/generate-docs.js",
+    "docs:serve": "cd docs && python -m http.server 8080",
+    
+    "security:audit": "npm audit --audit-level moderate",
+    "security:fix": "npm audit fix",
+    
+    "db:migrate": "cd backend && npm run migrate",
+    "db:seed": "cd backend && npm run seed",
+    "db:reset": "cd backend && npm run db:reset"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.1.0"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "pre-push": "npm run test"
+    }
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "keywords": [
+    "blockchain",
+    "identity",
+    "verification",
+    "stacks",
+    "bitcoin",
+    "did",
+    "kyc",
+    "privacy",
+    "zero-knowledge",
+    "decentralized"
+  ],
+  "author": "VerifyChain Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/verifychain/verifychain.git"
+  },
+  "bugs": {
+    "url": "https://github.com/verifychain/verifychain/issues"
+  },
+  "homepage": "https://verifychain.dev",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

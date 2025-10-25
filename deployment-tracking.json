@@ -1,0 +1,42 @@
+{
+  "deployerAddress": "STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72",
+  "network": "testnet",
+  "contracts": [
+    {
+      "name": "identity-registry",
+      "expectedAddress": "STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.identity-registry",
+      "deployed": false,
+      "transactionId": "",
+      "blockHeight": 0
+    },
+    {
+      "name": "credential-issuer",
+      "expectedAddress": "STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.credential-issuer",
+      "deployed": false,
+      "transactionId": "",
+      "blockHeight": 0
+    },
+    {
+      "name": "verification-request",
+      "expectedAddress": "STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.verification-request",
+      "deployed": false,
+      "transactionId": "",
+      "blockHeight": 0
+    },
+    {
+      "name": "access-control",
+      "expectedAddress": "STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.access-control",
+      "deployed": false,
+      "transactionId": "",
+      "blockHeight": 0
+    },
+    {
+      "name": "reputation-oracle",
+      "expectedAddress": "STS1D1ZNN1D0MKS62RCPMF5Z9RG9BREMC6MZ5R72.reputation-oracle",
+      "deployed": false,
+      "transactionId": "",
+      "blockHeight": 0
+    }
+  ],
+  "createdAt": "2025-10-25T05:13:18.953Z"
+}

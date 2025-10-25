@@ -1,0 +1,68 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#logoGradient)"/>
+  
+  <!-- Outer V shape - left -->
+  <path
+    d="M20 30 L35 60 L50 40"
+    stroke="white"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  
+  <!-- Outer V shape - right -->
+  <path
+    d="M80 30 L65 60 L50 40"
+    stroke="white"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  
+  <!-- Inner C shape -->
+  <path
+    d="M40 35 Q30 35 30 50 Q30 65 40 65"
+    stroke="white"
+    stroke-width="3"
+    stroke-linecap="round"
+    fill="none"
+  />
+  
+  <!-- Inner V shape -->
+  <path
+    d="M45 45 L50 55 L55 45"
+    stroke="white"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  
+  <!-- Bottom point -->
+  <path
+    d="M40 70 L50 80 L60 70"
+    stroke="white"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  
+  <!-- Connecting elements -->
+  <circle
+    cx="50"
+    cy="50"
+    r="1.5"
+    fill="white"
+  />
+</svg>

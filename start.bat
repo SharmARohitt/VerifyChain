@@ -1,0 +1,3 @@
+@echo off
+echo 🚀 Starting VerifyChain Development Environment...
+node start.js
